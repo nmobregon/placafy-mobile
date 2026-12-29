@@ -38,14 +38,18 @@ ion-fab-button {
 }
 
 .bell-toggle {
-  --padding-start: 4px;
-  --padding-end: 4px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  min-width: 44px;
+  min-height: 44px;
   margin-top: 4px;
 }
 
 .share-plate-button {
-  --padding-start: 4px;
-  --padding-end: 4px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  min-width: 44px;
+  min-height: 44px;
   margin-top: -4px;
 }
 
@@ -90,7 +94,8 @@ ion-fab-button {
   background: transparent;
   color: var(--ion-color-primary);
   font-size: 0.78rem;
-  padding: 0;
+  padding: 12px 8px;
+  min-height: 44px;
   text-decoration: underline;
   cursor: pointer;
 }

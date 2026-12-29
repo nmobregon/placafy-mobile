@@ -50,6 +50,7 @@ export class I18nService {
     this.translations.set(this.dictionaries[supportedLocale]);
     this._locale.set(supportedLocale);
     localStorage.setItem(this.localeStorageKey, supportedLocale);
+    document.documentElement.lang = supportedLocale;
   }
 
   private detectInitialLocale(): SupportedLocale {

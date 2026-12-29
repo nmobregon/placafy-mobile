@@ -10,6 +10,9 @@ export const fr = {
     'feed.searchPlaceholder': 'Filtrer par numéro de plaque...',
     'feed.empty': 'Aucun message pour le moment. Soyez le premier !',
     'feed.noResults': 'Aucun message trouvé pour "{query}"',
+    'feed.loadError': 'Impossible de charger les messages.',
+    'feed.retry': 'Réessayer',
+    'feed.loading': 'Chargement des messages...',
   
     // Send
     'send.title': 'Envoyer un message',

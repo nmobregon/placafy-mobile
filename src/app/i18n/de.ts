@@ -10,6 +10,9 @@ export const de = {
     'feed.searchPlaceholder': 'Nach Kennzeichen filtern...',
     'feed.empty': 'Noch keine Nachrichten. Schreib die erste!',
     'feed.noResults': 'Keine Nachrichten für "{query}" gefunden',
+    'feed.loadError': 'Nachrichten konnten nicht geladen werden.',
+    'feed.retry': 'Erneut versuchen',
+    'feed.loading': 'Nachrichten werden geladen...',
   
     // Send
     'send.title': 'Nachricht senden',

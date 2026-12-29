@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <img class="header-icon" src="assets/icon.png" [attr.alt]="i18n.t('feed.title')" />
+      <img class="header-icon" src="assets/icon.webp" [attr.alt]="i18n.t('feed.title')" />
     </ion-buttons>
     <ion-title>{{ i18n.t('send.title') }}</ion-title>
   </ion-toolbar>
@@ -11,9 +11,10 @@
   <div class="send-form">
     <!-- Plate input with inline country selector -->
     <div class="plate-input-section">
-      <label class="plate-label">{{ i18n.t('send.plateLabel') }}</label>
+      <label class="plate-label" for="plate-number">{{ i18n.t('send.plateLabel') }}</label>
       <div class="plate-input-row">
         <input
+          id="plate-number"
           class="plate-input"
           [class.plate-input--invalid]="showPlateError()"
           type="text"

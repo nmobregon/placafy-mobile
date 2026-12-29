@@ -17,24 +17,54 @@ export class MessageService {
     'x-api-key': environment.publicApiKey,
   });
   private _messages = signal<Message[]>([]);
+  private readonly pendingLoads = new Map<string, Promise<void>>();
+  private readonly _loadError = signal(false);
+  private readonly _loading = signal(false);
+  private loaded = false;
 
   readonly messages = computed(() =>
-    this._messages().sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+    [...this._messages()].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
   );
+  readonly loadError = this._loadError.asReadonly();
+  readonly loading = this._loading.asReadonly();
 
   constructor() {
-    void this.loadMessages();
+    void this.loadMessages().catch(() => undefined);
   }
 
-  async loadMessages(plateNumber?: string): Promise<void> {
+  loadMessages(plateNumber?: string): Promise<void> {
     const endpoint = plateNumber
       ? `${this.baseUrl}/messages/plate/${encodeURIComponent(plateNumber)}`
       : `${this.baseUrl}/messages`;
 
-    const response = await firstValueFrom(
-      this.http.get<{ items: ApiMessage[] }>(endpoint, { headers: this.headers }),
+    const pending = this.pendingLoads.get(endpoint);
+    if (pending) {
+      return pending;
+    }
+    const load = this.fetchMessages(endpoint).finally(() =>
+      this.pendingLoads.delete(endpoint),
     );
-    this._messages.set(response.items.map(mapApiMessage));
+    this.pendingLoads.set(endpoint, load);
+    return load;
+  }
+
+  private async fetchMessages(endpoint: string): Promise<void> {
+    if (!this.loaded) {
+      this._loading.set(true);
+    }
+    try {
+      const response = await firstValueFrom(
+        this.http.get<{ items: ApiMessage[] }>(endpoint, { headers: this.headers }),
+      );
+      this._messages.set(response.items.map(mapApiMessage));
+      this.loaded = true;
+      this._loadError.set(false);
+    } catch (error) {
+      this._loadError.set(true);
+      throw error;
+    } finally {
+      this._loading.set(false);
+    }
   }
 
   getMessagesByPlate(plateNumber: string): Message[] {

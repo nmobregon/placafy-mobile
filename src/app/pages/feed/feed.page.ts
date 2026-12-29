@@ -8,6 +8,7 @@ import {
 import { addIcons } from 'ionicons';
 import { shareSocialOutline } from 'ionicons/icons';
 import { MessageService } from '../../services/message.service';
+import { AutoRefresh } from '../../services/auto-refresh';
 import { MessageCardComponent } from '../../components/message-card/message-card.component';
 import { I18nService, SupportedLocale } from '../../i18n/i18n.service';
 import { SocialShareService } from '../../services/social-share.service';
@@ -28,7 +29,7 @@ export class FeedPage {
   private router = inject(Router);
   private socialShare = inject(SocialShareService);
   protected i18n = inject(I18nService);
-  private refreshIntervalId: ReturnType<typeof setInterval> | null = null;
+  private readonly autoRefresh = new AutoRefresh(() => this.refreshAllMessages());
 
   searchQuery = signal('');
   languageOptions: ReadonlyArray<{ value: SupportedLocale; flag: string; label: string }> = [
@@ -42,21 +43,20 @@ export class FeedPage {
 
   constructor() {
     addIcons({ shareSocialOutline });
-    void this.refreshAllMessages();
-    this.startAutoRefresh();
+    this.autoRefresh.start();
   }
 
   ionViewWillEnter() {
     void this.refreshAllMessages();
-    this.startAutoRefresh();
+    this.autoRefresh.start();
   }
 
   ionViewDidLeave() {
-    this.stopAutoRefresh();
+    this.autoRefresh.stop();
   }
 
   ngOnDestroy() {
-    this.stopAutoRefresh();
+    this.autoRefresh.stop();
   }
 
   filteredMessages = computed(() => {
@@ -103,26 +103,14 @@ export class FeedPage {
     });
   }
 
+  readonly loadError = this.messageService.loadError;
+  readonly loading = this.messageService.loading;
+
+  retryLoad(): void {
+    void this.refreshAllMessages();
+  }
+
   private refreshAllMessages(): Promise<void> {
-    return this.messageService.loadMessages();
-  }
-
-  private startAutoRefresh() {
-    if (this.refreshIntervalId) {
-      return;
-    }
-
-    this.refreshIntervalId = setInterval(() => {
-      void this.refreshAllMessages();
-    }, 10000);
-  }
-
-  private stopAutoRefresh() {
-    if (!this.refreshIntervalId) {
-      return;
-    }
-
-    clearInterval(this.refreshIntervalId);
-    this.refreshIntervalId = null;
+    return this.messageService.loadMessages().catch(() => undefined);
   }
 }

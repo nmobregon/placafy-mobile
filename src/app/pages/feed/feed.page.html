@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar class="feed-logo-toolbar">
     <div class="feed-logo-center">
-      <img class="header-logo" src="assets/logo.png" [attr.alt]="i18n.t('feed.title')" />
+      <img class="header-logo" src="assets/logo.webp" width="132" height="52" [attr.alt]="i18n.t('feed.title')" />
     </div>
   </ion-toolbar>
   <ion-toolbar>
@@ -51,7 +51,22 @@
     <ion-refresher-content />
   </ion-refresher>
 
-  @if (filteredMessages().length === 0) {
+  @if (loadError() && filteredMessages().length === 0) {
+    <div class="empty-state">
+      <div>
+        <ion-text color="medium">
+          <p>{{ i18n.t('feed.loadError') }}</p>
+        </ion-text>
+        <ion-button fill="outline" (click)="retryLoad()">{{ i18n.t('feed.retry') }}</ion-button>
+      </div>
+    </div>
+  } @else if (loading() && filteredMessages().length === 0) {
+    <div class="empty-state">
+      <ion-text color="medium">
+        <p>{{ i18n.t('feed.loading') }}</p>
+      </ion-text>
+    </div>
+  } @else if (filteredMessages().length === 0) {
     <div class="empty-state">
       <ion-text color="medium">
         @if (searchQuery()) {
@@ -77,7 +92,7 @@
       color="primary"
       [attr.aria-label]="i18n.t('tabs.send')"
     >
-      <img class="fab-icon" src="assets/icon.png" alt="" />
+      <img class="fab-icon" src="assets/icon.webp" alt="" />
     </ion-fab-button>
   </ion-fab>
 </ion-content>

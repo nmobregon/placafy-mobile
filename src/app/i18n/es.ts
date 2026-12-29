@@ -10,6 +10,9 @@ export const es = {
   'feed.searchPlaceholder': 'Filtrar por numero de placa...',
   'feed.empty': 'Aun no hay mensajes. Se el primero.',
   'feed.noResults': 'No se encontraron mensajes para "{query}"',
+  'feed.loadError': 'No se pudieron cargar los mensajes.',
+  'feed.retry': 'Reintentar',
+  'feed.loading': 'Cargando mensajes...',
 
   // Send
   'send.title': 'Enviar Mensaje',

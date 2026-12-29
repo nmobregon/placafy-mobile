@@ -1,5 +1,8 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { addIcons } from 'ionicons';
+import { checkmarkCircleOutline } from 'ionicons/icons';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonButton, IonTextarea, IonInput, IonSpinner,
@@ -25,6 +28,7 @@ export class SendPage {
   readonly senderNameMaxLength = 50;
   readonly messageTextMaxLength = 300;
   private messageService = inject(MessageService);
+  private route = inject(ActivatedRoute);
   private toastController = inject(ToastController);
   protected plateService = inject(PlateValidationService);
   protected i18n = inject(I18nService);
@@ -51,10 +55,15 @@ export class SendPage {
   );
 
   constructor() {
+    addIcons({ checkmarkCircleOutline });
     this.loadRecommendedMessages();
   }
 
   ionViewWillEnter() {
+    const plate = this.route.snapshot.queryParamMap.get('plate');
+    if (plate) {
+      this.onPlateInput(plate);
+    }
     void this.loadRecommendedMessages();
   }
 

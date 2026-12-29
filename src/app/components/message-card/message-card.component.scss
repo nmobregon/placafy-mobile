@@ -22,10 +22,15 @@ ion-card {
 
 .plate-tap {
   cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  min-height: 44px;
 }
 
 .time {
   font-size: 0.75rem;
+  color: #595959;
 }
 
 .message-text {
@@ -44,18 +49,29 @@ ion-card {
 
 .geo-origin {
   font-size: 0.75rem;
-  opacity: 0.85;
+  color: #595959;
 }
 
 .sender {
   font-size: 0.8rem;
   font-style: italic;
+  color: #595959;
 }
 
 .share-message-button {
   margin: 0;
   margin-left: 4px;
-  --padding-start: 2px;
-  --padding-end: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  --padding-start: 8px;
+  --padding-end: 8px;
   --color: var(--ion-text-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  .time,
+  .geo-origin,
+  .sender {
+    color: #c8c8c8;
+  }
 }

@@ -48,6 +48,11 @@
                 "glob": "plate-back.png",
                 "input": ".",
                 "output": "/"
+              },
+              {
+                "glob": "plate-back.webp",
+                "input": ".",
+                "output": "/"
               }
             ],
             "styles": ["src/global.scss", "src/theme/variables.scss"],

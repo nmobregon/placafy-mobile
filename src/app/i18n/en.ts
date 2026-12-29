@@ -10,6 +10,9 @@ export const en = {
   'feed.searchPlaceholder': 'Filter by plate number...',
   'feed.empty': 'No messages yet. Be the first!',
   'feed.noResults': 'No messages found for "{query}"',
+  'feed.loadError': 'Could not load messages.',
+  'feed.retry': 'Retry',
+  'feed.loading': 'Loading messages...',
 
   // Send
   'send.title': 'Send Message',

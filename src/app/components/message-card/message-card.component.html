@@ -2,9 +2,14 @@
   <ion-card-content>
     @if (showPlate()) {
       <div class="card-header">
-        <div class="plate-tap" (click)="onPlateTap($event)">
+        <button
+          type="button"
+          class="plate-tap"
+          (click)="onPlateTap($event)"
+          [attr.aria-label]="message().plateNumber"
+        >
           <app-plate-badge [plateNumber]="message().plateNumber" />
-        </div>
+        </button>
         <div class="header-actions">
           <ion-note class="time">{{ relativeTime() }}</ion-note>
           <ion-button

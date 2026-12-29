@@ -45,7 +45,6 @@ export class PlateValidationService {
    */
   validate(plateNumber: string): { valid: boolean; hint: string } {
     const cleaned = plateNumber.replace(/[-\s]/g, '').toUpperCase().trim();
-    console.log('cleaned', cleaned);
     if (!cleaned) return { valid: false, hint: '' };
 
     // TODO: re-enable country-specific regex validation

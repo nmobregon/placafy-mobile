@@ -10,6 +10,9 @@ export const it = {
     'feed.searchPlaceholder': 'Filtra per targa...',
     'feed.empty': 'Ancora nessun messaggio. Sii il primo!',
     'feed.noResults': 'Nessun messaggio trovato per "{query}"',
+    'feed.loadError': 'Impossibile caricare i messaggi.',
+    'feed.retry': 'Riprova',
+    'feed.loading': 'Caricamento messaggi...',
   
     // Send
     'send.title': 'Invia Messaggio',

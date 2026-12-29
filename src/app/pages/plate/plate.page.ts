@@ -10,6 +10,7 @@ import {
 import { addIcons } from 'ionicons';
 import { addOutline, closeOutline, notificationsOutline, shareSocialOutline } from 'ionicons/icons';
 import { MessageService } from '../../services/message.service';
+import { AutoRefresh } from '../../services/auto-refresh';
 import { MessageCardComponent } from '../../components/message-card/message-card.component';
 import { PlateBadgeComponent } from '../../components/plate-badge/plate-badge.component';
 import { I18nService } from '../../i18n/i18n.service';
@@ -34,7 +35,7 @@ export class PlatePage {
   private socialShare = inject(SocialShareService);
   protected i18n = inject(I18nService);
   private routeSubscription: Subscription | null = null;
-  private refreshIntervalId: ReturnType<typeof setInterval> | null = null;
+  private readonly autoRefresh = new AutoRefresh(() => this.messageService.loadMessages(this.plateNumber()));
   isPushSubscribed = signal(false);
   isSubscriptionBusy = signal(false);
   subscriptionError = signal('');
@@ -52,32 +53,40 @@ export class PlatePage {
     addIcons({ notificationsOutline, addOutline, closeOutline, shareSocialOutline });
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       const plateNumber = params.get('plateNumber') ?? '';
-      void this.messageService.loadMessages(plateNumber);
+      void this.messageService.loadMessages(plateNumber).catch(() => undefined);
       this.isPushSubscribed.set(
         this.pushSubscriptionService.isSubscribedLocally(plateNumber),
       );
     });
 
-    this.startAutoRefresh();
+    this.autoRefresh.start();
   }
 
   ionViewWillEnter() {
-    this.startAutoRefresh();
+    this.autoRefresh.start();
   }
 
   ionViewDidLeave() {
-    this.stopAutoRefresh();
+    this.autoRefresh.stop();
   }
 
   ngOnDestroy() {
-    this.stopAutoRefresh();
+    this.autoRefresh.stop();
     this.routeSubscription?.unsubscribe();
     this.routeSubscription = null;
   }
 
   sendToPlate() {
-    // Navigate to send tab — plate pre-fill will be a future enhancement
-    this.router.navigate(['/tabs/send']);
+    this.router.navigate(['/tabs/send'], {
+      queryParams: { plate: this.plateNumber() },
+    });
+  }
+
+  readonly loadError = this.messageService.loadError;
+  readonly loading = this.messageService.loading;
+
+  retryLoad(): void {
+    void this.messageService.loadMessages(this.plateNumber()).catch(() => undefined);
   }
 
   goToPlate(plateNumber: string) {
@@ -131,24 +140,5 @@ export class PlatePage {
       description: this.i18n.t('share.plateDescription', { plate }),
       url: this.socialShare.plateUrl(plate),
     });
-  }
-
-  private startAutoRefresh() {
-    if (this.refreshIntervalId) {
-      return;
-    }
-
-    this.refreshIntervalId = setInterval(() => {
-      void this.messageService.loadMessages(this.plateNumber());
-    }, 10000);
-  }
-
-  private stopAutoRefresh() {
-    if (!this.refreshIntervalId) {
-      return;
-    }
-
-    clearInterval(this.refreshIntervalId);
-    this.refreshIntervalId = null;
   }
 }

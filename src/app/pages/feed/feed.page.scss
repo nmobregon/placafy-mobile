@@ -36,12 +36,15 @@
   margin-left: auto;
   justify-self: end;
   text-align: right;
+  min-height: 44px;
 }
 
 .share-app-button {
   margin: 0;
-  --padding-start: 4px;
-  --padding-end: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  --padding-start: 8px;
+  --padding-end: 8px;
 }
 
 .goal-description {
@@ -53,6 +56,13 @@
 .goal-description p {
   margin: 0;
   font-size: 0.92rem;
+  color: #595959;
+}
+
+@media (prefers-color-scheme: dark) {
+  .goal-description p {
+    color: #c8c8c8;
+  }
 }
 
 .fab-icon {
