@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonBackButton, IonButtons, IonFab, IonFabButton, IonText, IonButton, IonIcon,
+  IonInfiniteScroll, IonInfiniteScrollContent,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { addOutline, closeOutline, notificationsOutline, shareSocialOutline } from 'ionicons/icons';
@@ -22,6 +23,7 @@ import { SocialShareService } from '../../services/social-share.service';
   imports: [
     IonHeader, IonToolbar, IonTitle, IonContent,
     IonBackButton, IonButtons, IonFab, IonFabButton, IonText, IonButton, IonIcon,
+    IonInfiniteScroll, IonInfiniteScrollContent,
     MessageCardComponent, PlateBadgeComponent,
   ],
   templateUrl: 'plate.page.html',
@@ -45,9 +47,8 @@ export class PlatePage {
     { initialValue: '' }
   );
 
-  plateMessages = computed(() =>
-    this.messageService.getMessagesByPlate(this.plateNumber())
-  );
+  plateMessages = computed(() => this.messageService.plateMessages());
+  readonly plateHasMore = this.messageService.plateHasMore;
 
   constructor() {
     addIcons({ notificationsOutline, addOutline, closeOutline, shareSocialOutline });
@@ -87,6 +88,12 @@ export class PlatePage {
 
   retryLoad(): void {
     void this.messageService.loadMessages(this.plateNumber()).catch(() => undefined);
+  }
+
+  onInfinite(event: CustomEvent) {
+    void this.messageService.loadMoreMessages(this.plateNumber()).finally(() => {
+      (event.target as HTMLIonInfiniteScrollElement).complete();
+    });
   }
 
   goToPlate(plateNumber: string) {

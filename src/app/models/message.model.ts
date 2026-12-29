@@ -3,7 +3,6 @@ export interface Message {
   plateNumber: string;
   text: string;
   senderName: string;
-  geoOrigin?: string | null;
   createdAt: Date;
 }
 
@@ -12,3 +11,5 @@ export interface SendMessageData {
   text: string;
   senderName?: string;
 }
+
+export type ReportReason = 'spam' | 'abuse' | 'personal_data' | 'other';

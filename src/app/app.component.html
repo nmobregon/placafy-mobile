@@ -1,3 +1,16 @@
 <ion-app>
   <ion-router-outlet></ion-router-outlet>
+  @if (consent.needsPrompt()) {
+    <div class="consent-banner" role="dialog" aria-live="polite">
+      <p>{{ i18n.t('consent.message') }}</p>
+      <div class="consent-banner__actions">
+        <ion-button fill="clear" size="small" (click)="rejectAnalytics()">
+          {{ i18n.t('consent.reject') }}
+        </ion-button>
+        <ion-button size="small" (click)="acceptAnalytics()">
+          {{ i18n.t('consent.accept') }}
+        </ion-button>
+      </div>
+    </div>
+  }
 </ion-app>

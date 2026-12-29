@@ -33,6 +33,7 @@ export const pt = {
   'send.button': 'Enviar Mensagem',
   'send.success': 'Mensagem enviada!',
   'send.error': 'Falha ao enviar. Tente novamente.',
+  'send.rateLimited': 'Muitas mensagens desta conexão. Tente de novo em alguns minutos.',
   'send.invalidPlate': 'Formato de placa inválido para {country}',
   'send.countryLabel': 'País',
 
@@ -61,4 +62,18 @@ export const pt = {
 
   // General
   'general.anonymous': 'Anônimo',
+
+  'consent.message': 'Usamos cookies de análise só se você aceitar.',
+  'consent.accept': 'Aceitar',
+  'consent.reject': 'Recusar',
+  'report.title': 'Denunciar mensagem',
+  'report.spam': 'Spam',
+  'report.abuse': 'Abuso ou assédio',
+  'report.personalData': 'Dados pessoais',
+  'report.other': 'Outro',
+  'report.cancel': 'Cancelar',
+  'report.thanks': 'Obrigado. Denúncia recebida.',
+  'report.error': 'Não foi possível enviar a denúncia.',
+  'legal.privacy': 'Privacidade',
+  'legal.terms': 'Termos',
 };

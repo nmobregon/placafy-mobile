@@ -103,8 +103,31 @@
   margin-top: 8px;
 }
 
+.name-input-wrapper {
+  position: relative;
+}
+
+.name-clear-button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  color: var(--ion-color-medium);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
 .message-textarea {
   margin-top: 4px;
+}
+
+.message-textarea-wrapper {
+  position: relative;
 }
 
 .message-counter {
@@ -113,6 +136,7 @@
   margin-top: -8px;
   font-size: 0.78rem;
 }
+
 
 .recommended-messages {
   margin-top: 2px;

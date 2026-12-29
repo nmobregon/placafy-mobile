@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -83,6 +84,10 @@ export class SendPage {
     this.senderName.set((value ?? '').slice(0, this.senderNameMaxLength));
   }
 
+  clearSenderName() {
+    this.senderName.set('');
+  }
+
   applyRecommendation(message: string) {
     this.setMessageText(message);
   }
@@ -129,10 +134,13 @@ export class SendPage {
       this.senderName.set('');
       this.messageText.set('');
       this.plateTouched.set(false);
-    } catch {
+    } catch (error) {
+      const rateLimited = error instanceof HttpErrorResponse && error.status === 429;
       const toast = await this.toastController.create({
-        message: this.i18n.t('send.error'),
-        duration: 2000,
+        message: rateLimited
+          ? this.i18n.t('send.rateLimited')
+          : this.i18n.t('send.error'),
+        duration: rateLimited ? 3200 : 2000,
         position: 'top',
         color: 'danger',
       });

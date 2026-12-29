@@ -15,6 +15,15 @@
           <ion-button
             fill="clear"
             size="small"
+            class="report-message-button"
+            (click)="reportMessage($event)"
+            [attr.aria-label]="i18n.t('report.title')"
+          >
+            <ion-icon name="flag-outline" />
+          </ion-button>
+          <ion-button
+            fill="clear"
+            size="small"
             class="share-message-button"
             (click)="shareMessage($event)"
             [attr.aria-label]="i18n.t('share.shareMessage')"
@@ -30,6 +39,15 @@
           <ion-button
             fill="clear"
             size="small"
+            class="report-message-button"
+            (click)="reportMessage($event)"
+            [attr.aria-label]="i18n.t('report.title')"
+          >
+            <ion-icon name="flag-outline" />
+          </ion-button>
+          <ion-button
+            fill="clear"
+            size="small"
             class="share-message-button"
             (click)="shareMessage($event)"
             [attr.aria-label]="i18n.t('share.shareMessage')"
@@ -41,9 +59,6 @@
     }
     <p class="message-text">{{ message().text }}</p>
     <div class="card-footer">
-      @if (message().geoOrigin) {
-        <ion-note class="geo-origin">{{ message().geoOrigin }}</ion-note>
-      }
       <ion-note class="sender">{{ message().senderName }}</ion-note>
     </div>
   </ion-card-content>

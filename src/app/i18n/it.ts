@@ -33,6 +33,7 @@ export const it = {
     'send.button': 'Invia Messaggio',
     'send.success': 'Messaggio inviato!',
     'send.error': 'Invio fallito. Riprova.',
+    'send.rateLimited': 'Troppi messaggi da questa connessione. Riprova tra qualche minuto.',
     'send.invalidPlate': 'Formato targa non valido per {country}',
     'send.countryLabel': 'Paese',
   
@@ -61,4 +62,18 @@ export const it = {
   
     // General
     'general.anonymous': 'Anonimo',
+
+    'consent.message': 'Usiamo cookie di analisi solo se accetti.',
+    'consent.accept': 'Accetta',
+    'consent.reject': 'Rifiuta',
+    'report.title': 'Segnala messaggio',
+    'report.spam': 'Spam',
+    'report.abuse': 'Abuso o molestia',
+    'report.personalData': 'Dati personali',
+    'report.other': 'Altro',
+    'report.cancel': 'Annulla',
+    'report.thanks': 'Grazie. Segnalazione ricevuta.',
+    'report.error': 'Impossibile inviare la segnalazione.',
+    'legal.privacy': 'Privacy',
+    'legal.terms': 'Termini',
   };

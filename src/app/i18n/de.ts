@@ -33,6 +33,7 @@ export const de = {
     'send.button': 'Nachricht senden',
     'send.success': 'Nachricht gesendet!',
     'send.error': 'Senden fehlgeschlagen. Erneut versuchen.',
+    'send.rateLimited': 'Zu viele Nachrichten von dieser Verbindung. Bitte in ein paar Minuten erneut versuchen.',
     'send.invalidPlate': 'Ungültiges Kennzeichenformat für {country}',
     'send.countryLabel': 'Land',
   
@@ -61,4 +62,18 @@ export const de = {
   
     // General
     'general.anonymous': 'Anonym',
+
+    'consent.message': 'Wir verwenden Analyse-Cookies nur, wenn du zustimmst.',
+    'consent.accept': 'Akzeptieren',
+    'consent.reject': 'Ablehnen',
+    'report.title': 'Nachricht melden',
+    'report.spam': 'Spam',
+    'report.abuse': 'Missbrauch oder Belaestigung',
+    'report.personalData': 'Personenbezogene Daten',
+    'report.other': 'Sonstiges',
+    'report.cancel': 'Abbrechen',
+    'report.thanks': 'Danke. Meldung erhalten.',
+    'report.error': 'Meldung konnte nicht gesendet werden.',
+    'legal.privacy': 'Datenschutz',
+    'legal.terms': 'Nutzungsbedingungen',
   };

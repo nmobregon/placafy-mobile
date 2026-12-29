@@ -22,6 +22,9 @@ export function initFirebaseAnalytics(): void {
   if (!environment.firebase.measurementId) {
     return;
   }
+  if (localStorage.getItem('placafy.analyticsConsent') !== 'accepted') {
+    return;
+  }
 
   analyticsInitialized = true;
   void isSupported()

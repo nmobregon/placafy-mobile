@@ -33,6 +33,7 @@ export const en = {
   'send.button': 'Send Message',
   'send.success': 'Message sent!',
   'send.error': 'Failed to send. Try again.',
+  'send.rateLimited': 'Too many messages from this connection. Retry in a few minutes.',
   'send.invalidPlate': 'Invalid plate format for {country}',
   'send.countryLabel': 'Country',
 
@@ -62,4 +63,18 @@ export const en = {
   // General
   'general.anonymous': 'Anonymous',
   'general.languageToggle': 'ES',
+
+  'consent.message': 'We use analytics cookies only if you accept. You can keep using Placafy without them.',
+  'consent.accept': 'Accept',
+  'consent.reject': 'Reject',
+  'report.title': 'Report message',
+  'report.spam': 'Spam',
+  'report.abuse': 'Abuse or harassment',
+  'report.personalData': 'Personal data',
+  'report.other': 'Other',
+  'report.cancel': 'Cancel',
+  'report.thanks': 'Thanks. We received the report.',
+  'report.error': 'Could not send the report.',
+  'legal.privacy': 'Privacy',
+  'legal.terms': 'Terms',
 };

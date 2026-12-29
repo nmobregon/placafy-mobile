@@ -4,6 +4,7 @@ import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonSearchbar, IonRefresher, IonRefresherContent, IonText,
   IonFab, IonFabButton, IonSelect, IonSelectOption, IonButton, IonIcon,
+  IonInfiniteScroll, IonInfiniteScrollContent,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { shareSocialOutline } from 'ionicons/icons';
@@ -19,6 +20,7 @@ import { SocialShareService } from '../../services/social-share.service';
     IonHeader, IonToolbar, IonTitle, IonContent,
     IonSearchbar, IonRefresher, IonRefresherContent, IonText,
     IonFab, IonFabButton, IonSelect, IonSelectOption, IonButton, IonIcon,
+    IonInfiniteScroll, IonInfiniteScrollContent,
     MessageCardComponent,
   ],
   templateUrl: 'feed.page.html',
@@ -59,15 +61,19 @@ export class FeedPage {
     this.autoRefresh.stop();
   }
 
-  filteredMessages = computed(() => {
-    const query = this.searchQuery();
-    return query
-      ? this.messageService.searchMessages(query)
-      : this.messageService.messages();
-  });
+  filteredMessages = computed(() => this.messageService.messages());
+  readonly hasMore = this.messageService.hasMore;
 
   onSearch(event: CustomEvent) {
-    this.searchQuery.set((event.detail.value ?? '').trim());
+    const query = (event.detail.value ?? '').trim();
+    this.searchQuery.set(query);
+    void this.messageService.loadMessages(undefined, query).catch(() => undefined);
+  }
+
+  onInfinite(event: CustomEvent) {
+    void this.messageService.loadMoreMessages().finally(() => {
+      (event.target as HTMLIonInfiniteScrollElement).complete();
+    });
   }
 
   onRefresh(event: CustomEvent) {
@@ -86,7 +92,6 @@ export class FeedPage {
 
   async onLanguageChange(event: CustomEvent) {
     await this.i18n.setLocale(event.detail.value as SupportedLocale);
-    window.location.reload();
   }
 
   selectedLanguageFlag(): string {
@@ -111,6 +116,8 @@ export class FeedPage {
   }
 
   private refreshAllMessages(): Promise<void> {
-    return this.messageService.loadMessages().catch(() => undefined);
+    return this.messageService
+      .loadMessages(undefined, this.searchQuery())
+      .catch(() => undefined);
   }
 }

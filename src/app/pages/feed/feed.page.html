@@ -85,6 +85,11 @@
         />
       }
     </div>
+    @if (hasMore()) {
+      <ion-infinite-scroll (ionInfinite)="onInfinite($event)">
+        <ion-infinite-scroll-content />
+      </ion-infinite-scroll>
+    }
   }
   <ion-fab slot="fixed" vertical="bottom" horizontal="end" style="margin: 0 20px 20px 0;">
     <ion-fab-button

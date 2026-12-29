@@ -33,6 +33,7 @@ export const fr = {
     'send.button': 'Envoyer le message',
     'send.success': 'Message envoyé !',
     'send.error': 'Échec de l\'envoi. Réessayez.',
+    'send.rateLimited': 'Trop de messages depuis cette connexion. Réessayez dans quelques minutes.',
     'send.invalidPlate': 'Format de plaque invalide pour {country}',
     'send.countryLabel': 'Pays',
   
@@ -61,4 +62,18 @@ export const fr = {
   
     // General
     'general.anonymous': 'Anonyme',
+
+    'consent.message': 'Nous utilisons des cookies d\'analyse seulement si vous acceptez.',
+    'consent.accept': 'Accepter',
+    'consent.reject': 'Refuser',
+    'report.title': 'Signaler le message',
+    'report.spam': 'Spam',
+    'report.abuse': 'Abus ou harcelement',
+    'report.personalData': 'Donnees personnelles',
+    'report.other': 'Autre',
+    'report.cancel': 'Annuler',
+    'report.thanks': 'Merci. Signalement recu.',
+    'report.error': 'Impossible d\'envoyer le signalement.',
+    'legal.privacy': 'Confidentialite',
+    'legal.terms': 'Conditions',
   };

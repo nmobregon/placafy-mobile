@@ -36,32 +36,47 @@
       }
     </div>
 
-    <ion-input
-      [label]="i18n.t('send.nameLabel')"
-      labelPlacement="floating"
-      fill="outline"
-      [ngModel]="senderName()"
-      (ngModelChange)="onSenderNameChange($event)"
-      [placeholder]="i18n.t('send.namePlaceholder')"
-      [maxlength]="senderNameMaxLength"
-      class="name-input"
-    />
+    <div class="name-input-wrapper">
+      <ion-input
+        [label]="i18n.t('send.nameLabel')"
+        labelPlacement="floating"
+        fill="outline"
+        [ngModel]="senderName()"
+        (ngModelChange)="onSenderNameChange($event)"
+        [placeholder]="i18n.t('send.namePlaceholder')"
+        [maxlength]="senderNameMaxLength"
+        class="name-input"
+      />
+      @if (senderName().length > 0) {
+        <button
+          type="button"
+          class="name-clear-button"
+          (click)="clearSenderName()"
+          aria-label="Clear name"
+        >
+          x
+        </button>
+      }
+    </div>
 
-    <ion-textarea
-      [label]="i18n.t('send.messageLabel')"
-      labelPlacement="floating"
-      fill="outline"
-      [ngModel]="messageText()"
-      (ngModelChange)="onMessageTextChange($event)"
-      [placeholder]="i18n.t('send.messagePlaceholder')"
-      [maxlength]="messageTextMaxLength"
-      [autoGrow]="true"
-      rows="4"
-      class="message-textarea"
-    />
+    <div class="message-textarea-wrapper">
+      <ion-textarea
+        [label]="i18n.t('send.messageLabel')"
+        labelPlacement="floating"
+        fill="outline"
+        [ngModel]="messageText()"
+        (ngModelChange)="onMessageTextChange($event)"
+        [placeholder]="i18n.t('send.messagePlaceholder')"
+        [maxlength]="messageTextMaxLength"
+        [autoGrow]="true"
+        rows="4"
+        class="message-textarea"
+      />
+    </div>
     <ion-note class="message-counter">
       {{ messageCharsCount() }}/{{ messageTextMaxLength }}
     </ion-note>
+
 
     <div class="recommended-messages">
       <div class="recommended-messages__label">
