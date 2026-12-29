@@ -126,7 +126,7 @@ export class MessageService {
     }
   }
 
-  async getRecommendedMessages(limit = 4): Promise<string[]> {
+  async getRecommendedMessages(limit = 6): Promise<string[]> {
     await new Promise(resolve => setTimeout(resolve, 300));
     const max = Math.max(1, limit);
     const localizedMessages = [

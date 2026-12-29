@@ -1,103 +1,107 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar class="feed-logo-toolbar">
-    <div class="feed-logo-center">
-      <img class="header-logo" src="assets/logo.webp" width="132" height="52" [attr.alt]="i18n.t('feed.title')" />
+    <div class="feed-top">
+      <strong class="pf-display brand">PLACAFY</strong>
+      <div class="feed-top__actions">
+        <ion-select
+          interface="popover"
+          class="lang-select"
+          [value]="i18n.locale()"
+          [selectedText]="selectedLanguageFlag()"
+          (ionChange)="onLanguageChange($event)"
+        >
+          @for (option of languageOptions; track option.value) {
+            <ion-select-option [value]="option.value">{{ option.flag }} {{ option.label }}</ion-select-option>
+          }
+        </ion-select>
+        <ion-button
+          fill="clear"
+          size="small"
+          class="share-app-button"
+          (click)="shareApp()"
+          [attr.aria-label]="i18n.t('share.shareApp')"
+        >
+          <ion-icon name="share-social-outline" />
+        </ion-button>
+      </div>
     </div>
   </ion-toolbar>
-  <ion-toolbar>
-    <div class="goal-row">
-      <ion-text color="medium" class="goal-description">
-        <p>{{ i18n.t('feed.goalDescription') }}</p>
-      </ion-text>
-      <ion-select
-        interface="popover"
-        class="lang-select"
-        [value]="i18n.locale()"
-        [selectedText]="selectedLanguageFlag()"
-        (ionChange)="onLanguageChange($event)"
-      >
-        @for (option of languageOptions; track option.value) {
-          <ion-select-option [value]="option.value">{{ option.flag }} {{ option.label }}</ion-select-option>
-        }
-      </ion-select>
-      <ion-button
-        fill="clear"
-        size="small"
-        class="share-app-button"
-        (click)="shareApp()"
-        [attr.aria-label]="i18n.t('share.shareApp')"
-      >
-        <ion-icon name="share-social-outline" />
-      </ion-button>
-    </div>
-    <ion-searchbar
-      [placeholder]="i18n.t('feed.searchPlaceholder')"
-      [debounce]="300"
-      (ionInput)="onSearch($event)"
-      inputmode="text"
-      autocapitalize="characters"
-    />
-  </ion-toolbar>
+  <div class="road-stripe"></div>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">{{ i18n.t('feed.title') }}</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
   <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
     <ion-refresher-content />
   </ion-refresher>
 
-  @if (loadError() && filteredMessages().length === 0) {
-    <div class="empty-state">
-      <div>
-        <ion-text color="medium">
-          <p>{{ i18n.t('feed.loadError') }}</p>
-        </ion-text>
-        <ion-button fill="outline" (click)="retryLoad()">{{ i18n.t('feed.retry') }}</ion-button>
-      </div>
-    </div>
-  } @else if (loading() && filteredMessages().length === 0) {
-    <div class="empty-state">
-      <ion-text color="medium">
-        <p>{{ i18n.t('feed.loading') }}</p>
-      </ion-text>
-    </div>
-  } @else if (filteredMessages().length === 0) {
-    <div class="empty-state">
-      <ion-text color="medium">
-        @if (searchQuery()) {
-          <p>{{ i18n.t('feed.noResults', { query: searchQuery() }) }}</p>
-        } @else {
-          <p>{{ i18n.t('feed.empty') }}</p>
-        }
-      </ion-text>
-    </div>
-  } @else {
-    <div class="feed-list">
-      @for (msg of filteredMessages(); track msg.id) {
-        <app-message-card
-          [message]="msg"
-          (plateTapped)="goToPlate($event)"
-        />
+  <div class="street-layout">
+    <section class="street-layout__compose street-compose">
+      <h1 class="pf-display">{{ i18n.t('feed.askPlate') }}</h1>
+      <label class="sr-only" for="street-plate">{{ i18n.t('send.plateLabel') }}</label>
+      <input
+        id="street-plate"
+        class="plate-field"
+        type="text"
+        [ngModel]="plateQuery()"
+        (ngModelChange)="onPlateInput($event)"
+        [placeholder]="plateService.placeholder()"
+        maxlength="14"
+        autocapitalize="characters"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+      />
+      <button
+        type="button"
+        class="pf-btn"
+        [disabled]="!canContinue()"
+        (click)="continueToSend()"
+      >
+        {{ i18n.t('feed.continue') }}
+      </button>
+      @if (canContinue()) {
+        <button type="button" class="pf-btn pf-btn--ghost view-plate" (click)="goToTypedPlate()">
+          {{ i18n.t('feed.viewPlate') }}
+        </button>
       }
-    </div>
-    @if (hasMore()) {
-      <ion-infinite-scroll (ionInfinite)="onInfinite($event)">
-        <ion-infinite-scroll-content />
-      </ion-infinite-scroll>
-    }
-  }
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end" style="margin: 0 20px 20px 0;">
-    <ion-fab-button
-      (click)="goToSend()"
-      color="primary"
-      [attr.aria-label]="i18n.t('tabs.send')"
-    >
-      <img class="fab-icon" src="assets/icon.webp" alt="" />
-    </ion-fab-button>
-  </ion-fab>
+      <p class="street-help">{{ i18n.t('feed.goalDescription') }}</p>
+    </section>
+
+    <section class="street-notes">
+      <h2 class="pf-display street-notes__title">{{ i18n.t('feed.recent') }}</h2>
+
+      @if (loadError() && filteredMessages().length === 0) {
+        <div class="empty-state">
+          <p>{{ i18n.t('feed.loadError') }}</p>
+          <button type="button" class="pf-btn" (click)="retryLoad()">{{ i18n.t('feed.retry') }}</button>
+        </div>
+      } @else if (loading() && filteredMessages().length === 0) {
+        <div class="empty-state">
+          <p>{{ i18n.t('feed.loading') }}</p>
+        </div>
+      } @else if (filteredMessages().length === 0) {
+        <div class="empty-state">
+          @if (searchQuery()) {
+            <p>{{ i18n.t('feed.noResults', { query: searchQuery() }) }}</p>
+          } @else {
+            <p>{{ i18n.t('feed.empty') }}</p>
+          }
+        </div>
+      } @else {
+        <div class="note-list">
+          @for (msg of filteredMessages(); track msg.id) {
+            <app-message-card
+              [message]="msg"
+              (plateTapped)="goToPlate($event)"
+            />
+          }
+        </div>
+        @if (hasMore()) {
+          <ion-infinite-scroll (ionInfinite)="onInfinite($event)">
+            <ion-infinite-scroll-content />
+          </ion-infinite-scroll>
+        }
+      }
+    </section>
+  </div>
 </ion-content>

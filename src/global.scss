@@ -34,4 +34,187 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* Street palette stays fixed; skip Ionic system dark. */
+
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/assets/fonts/big-shoulders-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/assets/fonts/big-shoulders-900.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Overpass';
+  src: url('/assets/fonts/overpass-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Overpass';
+  src: url('/assets/fonts/overpass-600.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Overpass';
+  src: url('/assets/fonts/overpass-800.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body,
+ion-app,
+ion-content {
+  font-family: 'Overpass', sans-serif;
+  background: var(--pf-concrete);
+  color: var(--pf-ink);
+}
+
+ion-content {
+  --background: var(--pf-concrete);
+}
+
+ion-toolbar {
+  --background: var(--pf-asphalt);
+  --color: #f4f1e8;
+  --border-width: 0;
+}
+
+ion-title,
+.pf-display {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+ion-tab-bar {
+  --background: var(--pf-asphalt);
+  --border: 0;
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  gap: 8px;
+}
+
+ion-tab-button {
+  --color: #c9c7bf;
+  --color-selected: var(--pf-ink);
+  --background-focused: transparent;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+ion-tab-button.tab-selected {
+  --background: var(--pf-signal);
+}
+
+.road-stripe {
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pf-signal) 0 22px,
+    transparent 22px 36px
+  );
+}
+
+.plate-field {
+  display: block;
+  width: 100%;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+  letter-spacing: 5px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #17181a;
+  background: linear-gradient(#fbfbf7, #dcdcd4);
+  border: 0;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0 0 2px #17181a,
+    inset 0 0 0 4px #f4f4ee,
+    0 2px 3px rgba(0, 0, 0, 0.3);
+  padding: 12px 10px 8px;
+  outline: none;
+}
+
+.plate-field:focus {
+  box-shadow:
+    inset 0 0 0 2px #17181a,
+    inset 0 0 0 4px #f4f4ee,
+    0 0 0 3px var(--pf-signal);
+}
+
+.plate-field::placeholder {
+  color: #8a877c;
+  letter-spacing: 3px;
+}
+
+.pf-btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--pf-signal);
+  color: var(--pf-ink);
+  font: 800 1rem/1 'Overpass', sans-serif;
+  padding: 14px 12px 12px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.pf-btn:disabled {
+  background: #c4b56a;
+  color: #3a372c;
+  cursor: default;
+}
+
+.pf-btn--ghost {
+  background: transparent;
+  color: #f4f1e8;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.note-list {
+  display: grid;
+  gap: 22px;
+  padding: 8px 14px 96px;
+}
+
+@media (min-width: 900px) {
+  .street-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 34%) 1fr;
+    min-height: calc(100dvh - 118px);
+    align-items: stretch;
+  }
+
+  .street-layout__compose {
+    background: var(--pf-asphalt);
+    color: #f4f1e8;
+    padding: 24px 18px 28px;
+    position: sticky;
+    top: 0;
+    align-self: stretch;
+    min-height: 100%;
+  }
+
+  .note-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 16px;
+    padding: 18px 18px 40px;
+  }
+}

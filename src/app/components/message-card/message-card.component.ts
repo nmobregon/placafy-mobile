@@ -1,25 +1,19 @@
 import { Component, input, output, computed, inject } from '@angular/core';
 import {
   ActionSheetController,
-  IonCard,
-  IonCardContent,
-  IonNote,
-  IonButton,
-  IonIcon,
   ToastController,
 } from '@ionic/angular/standalone';
-import { addIcons } from 'ionicons';
-import { flagOutline, shareSocialOutline } from 'ionicons/icons';
 import { Message, ReportReason } from '../../models/message.model';
 import { PlateBadgeComponent } from '../plate-badge/plate-badge.component';
 import { timeAgo } from '../../utils/time.utils';
+import { parseNote } from '../../utils/note-reason';
 import { I18nService } from '../../i18n/i18n.service';
 import { SocialShareService } from '../../services/social-share.service';
 import { MessageService } from '../../services/message.service';
 
 @Component({
   selector: 'app-message-card',
-  imports: [IonCard, IonCardContent, IonNote, IonButton, IonIcon, PlateBadgeComponent],
+  imports: [PlateBadgeComponent],
   templateUrl: './message-card.component.html',
   styleUrls: ['./message-card.component.scss'],
 })
@@ -34,14 +28,31 @@ export class MessageCardComponent {
   plateTapped = output<string>();
 
   relativeTime = computed(() => timeAgo(this.message().createdAt));
+  parsed = computed(() =>
+    parseNote(
+      this.message().text,
+      [
+        this.i18n.t('send.recommendedExample1'),
+        this.i18n.t('send.recommendedExample2'),
+        this.i18n.t('send.recommendedExample3'),
+        this.i18n.t('send.recommendedExample4'),
+        this.i18n.t('send.recommendedExample5'),
+        this.i18n.t('send.recommendedExample6'),
+      ],
+      [
+        this.i18n.t('send.reason.lights'),
+        this.i18n.t('send.reason.blocking'),
+        this.i18n.t('send.reason.tire'),
+        this.i18n.t('send.reason.window'),
+        this.i18n.t('send.reason.thanks'),
+        this.i18n.t('send.reason.alarm'),
+      ],
+    ),
+  );
 
   onPlateTap(event: Event) {
     event.stopPropagation();
     this.plateTapped.emit(this.message().plateNumber);
-  }
-
-  constructor() {
-    addIcons({ shareSocialOutline, flagOutline });
   }
 
   async shareMessage(event: Event) {

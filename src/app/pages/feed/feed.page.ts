@@ -1,9 +1,10 @@
 import { Component, inject, signal, computed } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
-  IonHeader, IonToolbar, IonTitle, IonContent,
-  IonSearchbar, IonRefresher, IonRefresherContent, IonText,
-  IonFab, IonFabButton, IonSelect, IonSelectOption, IonButton, IonIcon,
+  IonHeader, IonToolbar, IonContent,
+  IonRefresher, IonRefresherContent,
+  IonSelect, IonSelectOption, IonButton, IonIcon,
   IonInfiniteScroll, IonInfiniteScrollContent,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
@@ -13,13 +14,15 @@ import { AutoRefresh } from '../../services/auto-refresh';
 import { MessageCardComponent } from '../../components/message-card/message-card.component';
 import { I18nService, SupportedLocale } from '../../i18n/i18n.service';
 import { SocialShareService } from '../../services/social-share.service';
+import { PlateValidationService } from '../../services/plate-validation.service';
 
 @Component({
   selector: 'app-feed',
   imports: [
-    IonHeader, IonToolbar, IonTitle, IonContent,
-    IonSearchbar, IonRefresher, IonRefresherContent, IonText,
-    IonFab, IonFabButton, IonSelect, IonSelectOption, IonButton, IonIcon,
+    FormsModule,
+    IonHeader, IonToolbar, IonContent,
+    IonRefresher, IonRefresherContent,
+    IonSelect, IonSelectOption, IonButton, IonIcon,
     IonInfiniteScroll, IonInfiniteScrollContent,
     MessageCardComponent,
   ],
@@ -31,8 +34,11 @@ export class FeedPage {
   private router = inject(Router);
   private socialShare = inject(SocialShareService);
   protected i18n = inject(I18nService);
+  protected plateService = inject(PlateValidationService);
   private readonly autoRefresh = new AutoRefresh(() => this.refreshAllMessages());
+  private searchTimer: ReturnType<typeof setTimeout> | null = null;
 
+  plateQuery = signal('');
   searchQuery = signal('');
   languageOptions: ReadonlyArray<{ value: SupportedLocale; flag: string; label: string }> = [
     { value: 'en', flag: '🇺🇸', label: 'English' },
@@ -59,15 +65,44 @@ export class FeedPage {
 
   ngOnDestroy() {
     this.autoRefresh.stop();
+    if (this.searchTimer) {
+      clearTimeout(this.searchTimer);
+    }
   }
 
   filteredMessages = computed(() => this.messageService.messages());
   readonly hasMore = this.messageService.hasMore;
+  canContinue = computed(() => this.plateService.validate(this.plateQuery()).valid);
 
-  onSearch(event: CustomEvent) {
-    const query = (event.detail.value ?? '').trim();
-    this.searchQuery.set(query);
-    void this.messageService.loadMessages(undefined, query).catch(() => undefined);
+  onPlateInput(value: string | number | null | undefined) {
+    const sanitized = String(value ?? '')
+      .toUpperCase()
+      .replace(/[^A-Z0-9-]/g, '')
+      .slice(0, 14);
+    this.plateQuery.set(sanitized);
+    this.searchQuery.set(sanitized);
+    if (this.searchTimer) {
+      clearTimeout(this.searchTimer);
+    }
+    this.searchTimer = setTimeout(() => {
+      void this.messageService.loadMessages(undefined, sanitized).catch(() => undefined);
+    }, 280);
+  }
+
+  continueToSend() {
+    if (!this.canContinue()) {
+      return;
+    }
+    void this.router.navigate(['/tabs/send'], {
+      queryParams: { plate: this.plateQuery() },
+    });
+  }
+
+  goToTypedPlate() {
+    if (!this.canContinue()) {
+      return;
+    }
+    this.goToPlate(this.plateQuery());
   }
 
   onInfinite(event: CustomEvent) {
@@ -84,10 +119,6 @@ export class FeedPage {
 
   goToPlate(plateNumber: string) {
     this.router.navigate(['/plate', plateNumber]);
-  }
-
-  goToSend() {
-    this.router.navigate(['/tabs/send']);
   }
 
   async onLanguageChange(event: CustomEvent) {

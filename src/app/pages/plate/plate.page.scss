@@ -1,134 +1,54 @@
-.header-icon {
-  display: block;
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-  margin-left: 4px;
-}
-
-.fab-icon {
-  width: 118%;
-  height: 118%;
-  object-fit: cover;
-  pointer-events: none;
-}
-
-ion-fab-button {
-  --background: transparent;
-  --background-activated: transparent;
-  --background-focused: transparent;
-  --background-hover: transparent;
-  box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.55),
-    0 2px 8px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.plate-header {
+.plate-hero {
+  background: var(--pf-asphalt);
+  color: #f4f1e8;
+  padding: 22px 16px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 24px 16px 8px;
-}
-
-.plate-header p {
-  margin: 0;
-  font-size: 0.9rem;
-}
-
-.bell-toggle {
-  --padding-start: 10px;
-  --padding-end: 10px;
-  min-width: 44px;
-  min-height: 44px;
-  margin-top: 4px;
-}
-
-.share-plate-button {
-  --padding-start: 10px;
-  --padding-end: 10px;
-  min-width: 44px;
-  min-height: 44px;
-  margin-top: -4px;
-}
-
-.bell-icon-wrap {
-  position: relative;
-  display: inline-flex;
-  width: 24px;
-  height: 24px;
-  align-items: center;
-  justify-content: center;
-}
-
-.bell-icon {
-  font-size: 22px;
-  color: var(--ion-color-medium);
-}
-
-.status-icon {
-  position: absolute;
-  right: -6px;
-  bottom: -4px;
-  font-size: 14px;
-  border-radius: 999px;
-  background: var(--ion-color-step-50, #fff);
-}
-
-.status-icon--subscribed {
-  color: var(--ion-color-success);
-}
-
-.status-icon--unsubscribed {
-  color: var(--ion-color-danger);
-}
-
-.subscription-error {
-  margin-top: 4px;
-  font-size: 0.75rem;
-}
-
-.profile-link {
-  border: 0;
-  background: transparent;
-  color: var(--ion-color-primary);
-  font-size: 0.78rem;
-  padding: 12px 8px;
-  min-height: 44px;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.message-list {
-  padding: 0 8px 80px;
-  display: grid;
-  grid-template-columns: 1fr;
   gap: 12px;
 }
 
-.message-list app-message-card {
-  display: block;
-  min-width: 0;
+.plate-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: min(100%, 360px);
 }
 
-@media (min-width: 768px) {
-  .message-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.share-plate,
+.profile-link {
+  border: 0;
+  background: transparent;
+  color: #f4f1e8;
+  text-decoration: underline;
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
 }
 
-@media (min-width: 1200px) {
-  .message-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.plate-count,
+.subscription-error {
+  margin: 0;
+  color: #c9c7bf;
+  font-size: 0.9rem;
+}
+
+.subscription-error {
+  color: #ffb4a8;
 }
 
 .empty-state {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 200px;
+  min-height: 180px;
   text-align: center;
-  padding: 32px;
+  padding: 32px 16px;
+  gap: 12px;
+}
+
+.empty-state .pf-btn {
+  width: auto;
+  padding-inline: 18px;
 }

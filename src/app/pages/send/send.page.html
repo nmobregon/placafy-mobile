@@ -1,116 +1,95 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <img class="header-icon" src="assets/icon.webp" [attr.alt]="i18n.t('feed.title')" />
+      <ion-back-button defaultHref="/tabs/feed" />
     </ion-buttons>
     <ion-title>{{ i18n.t('send.title') }}</ion-title>
   </ion-toolbar>
+  <div class="road-stripe"></div>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <div class="send-form">
-    <!-- Plate input with inline country selector -->
-    <div class="plate-input-section">
-      <label class="plate-label" for="plate-number">{{ i18n.t('send.plateLabel') }}</label>
-      <div class="plate-input-row">
-        <input
-          id="plate-number"
-          class="plate-input"
-          [class.plate-input--invalid]="showPlateError()"
-          type="text"
-          pattern="[A-Za-z0-9-]*"
-          [ngModel]="plateNumber()"
-          (ngModelChange)="onPlateInput($event)"
-          [placeholder]="plateService.placeholder()"
-          [maxlength]="plateNumberMaxLength"
-          (blur)="plateTouched.set(true)"
-          autocapitalize="characters"
-          autocomplete="off"
-          autocorrect="off"
-        />
-      </div>
-      @if (showPlateError()) {
-        <ion-note color="danger" class="plate-hint">
-          {{ plateValidation().hint }}
-        </ion-note>
-      }
-    </div>
-
-    <div class="name-input-wrapper">
-      <ion-input
-        [label]="i18n.t('send.nameLabel')"
-        labelPlacement="floating"
-        fill="outline"
-        [ngModel]="senderName()"
-        (ngModelChange)="onSenderNameChange($event)"
-        [placeholder]="i18n.t('send.namePlaceholder')"
-        [maxlength]="senderNameMaxLength"
-        class="name-input"
+<ion-content [fullscreen]="true">
+  <div class="send-layout">
+    <section class="send-plate">
+      <label class="sr-only" for="plate-number">{{ i18n.t('send.plateLabel') }}</label>
+      <input
+        id="plate-number"
+        class="plate-field"
+        [class.plate-field--invalid]="showPlateError()"
+        type="text"
+        [ngModel]="plateNumber()"
+        (ngModelChange)="onPlateInput($event)"
+        [placeholder]="plateService.placeholder()"
+        [maxlength]="plateNumberMaxLength"
+        (blur)="plateTouched.set(true)"
+        autocapitalize="characters"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
       />
-      @if (senderName().length > 0) {
-        <button
-          type="button"
-          class="name-clear-button"
-          (click)="clearSenderName()"
-          aria-label="Clear name"
-        >
-          x
-        </button>
-      }
-    </div>
+    </section>
 
-    <div class="message-textarea-wrapper">
-      <ion-textarea
-        [label]="i18n.t('send.messageLabel')"
-        labelPlacement="floating"
-        fill="outline"
+    <section class="send-form">
+      <h2 class="pf-display">{{ i18n.t('send.whatHappened') }}</h2>
+      <div class="reason-grid">
+        @for (reason of reasons(); track reason.id) {
+          <button
+            type="button"
+            class="reason-chip"
+            [class.reason-chip--on]="selectedReason() === reason.id"
+            (click)="selectReason(reason.id)"
+          >
+            {{ reason.label }}
+          </button>
+        }
+      </div>
+
+      <label class="detail-label" for="note-detail">{{ i18n.t('send.detailOptional') }}</label>
+      <textarea
+        id="note-detail"
+        class="detail-field"
         [ngModel]="messageText()"
         (ngModelChange)="onMessageTextChange($event)"
         [placeholder]="i18n.t('send.messagePlaceholder')"
-        [maxlength]="messageTextMaxLength"
-        [autoGrow]="true"
-        rows="4"
-        class="message-textarea"
-      />
-    </div>
-    <ion-note class="message-counter">
-      {{ messageCharsCount() }}/{{ messageTextMaxLength }}
-    </ion-note>
+        [maxlength]="detailMaxLength()"
+        rows="3"
+      ></textarea>
+      <div class="message-counter">{{ composedLength() }}/{{ messageTextMaxLength }}</div>
 
-
-    <div class="recommended-messages">
-      <div class="recommended-messages__label">
-        {{ i18n.t('send.recommendedMessages') }}
+      <div class="name-input-wrapper">
+        <label class="detail-label" for="sender-name">{{ i18n.t('send.nameLabel') }}</label>
+        <input
+          id="sender-name"
+          class="name-field"
+          [ngModel]="senderName()"
+          (ngModelChange)="onSenderNameChange($event)"
+          [placeholder]="i18n.t('send.namePlaceholder')"
+          [maxlength]="senderNameMaxLength"
+        />
+        @if (senderName().length > 0) {
+          <button
+            type="button"
+            class="name-clear-button"
+            (click)="clearSenderName()"
+            [attr.aria-label]="i18n.t('send.clearName')"
+          >
+            ×
+          </button>
+        }
       </div>
-      @if (recommendationsLoading()) {
-        <ion-note color="medium">{{ i18n.t('send.recommendedLoading') }}</ion-note>
-      } @else {
-        <div class="recommended-messages__list">
-          @for (recommended of recommendedMessages(); track recommended) {
-            <button
-              type="button"
-              class="recommended-messages__item"
-              (click)="applyRecommendation(recommended)"
-            >
-              {{ recommended }}
-            </button>
-          }
-        </div>
-      }
-    </div>
 
-    <ion-button
-      expand="block"
-      size="large"
-      [disabled]="!canSend() || sending()"
-      (click)="send()"
-      class="send-button"
-    >
-      @if (sending()) {
-        <ion-spinner name="crescent" />
-      } @else {
-        {{ i18n.t('send.button') }}
-      }
-    </ion-button>
+      <button
+        type="button"
+        class="pf-btn"
+        [disabled]="!canSend() || sending()"
+        (click)="send()"
+      >
+        @if (sending()) {
+          <ion-spinner name="crescent" />
+        } @else {
+          {{ i18n.t('send.button') }}
+        }
+      </button>
+    </section>
   </div>
 </ion-content>

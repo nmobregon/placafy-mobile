@@ -1,31 +1,47 @@
-.header-icon {
-  display: block;
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-
 .profile-content {
-  max-width: 500px;
+  max-width: 520px;
   margin: 0 auto;
-  padding-top: 32px;
+  padding: 20px 16px 40px;
 }
 
-.icon-wrapper {
-  text-align: center;
-  margin-bottom: 8px;
+.paper-card {
+  background: var(--pf-paper);
+  padding: 18px 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+  border-left: 5px solid var(--pf-signal);
+  margin-bottom: 16px;
 }
 
-ion-card-title {
-  text-align: center;
+.paper-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.7rem;
 }
 
-ion-card-content {
-  text-align: center;
+.paper-card p {
+  margin: 0 0 12px;
 }
 
 .coming-soon {
-  margin-top: 12px;
+  font-style: italic;
+  color: var(--pf-soft);
+}
+
+.user-info {
+  margin: 0 0 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+}
+
+.user-info dt {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--pf-soft);
+  font-weight: 700;
+}
+
+.user-info dd {
+  margin: 0;
 }
 
 .legal-links {
@@ -36,5 +52,11 @@ ion-card-content {
 }
 
 .legal-links a {
-  color: var(--ion-text-color);
+  color: var(--pf-ink);
+}
+
+.paper-card .pf-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
 }

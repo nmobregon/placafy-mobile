@@ -5,11 +5,9 @@ import { map } from 'rxjs';
 import { Subscription } from 'rxjs';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
-  IonBackButton, IonButtons, IonFab, IonFabButton, IonText, IonButton, IonIcon,
+  IonBackButton, IonButtons,
   IonInfiniteScroll, IonInfiniteScrollContent,
 } from '@ionic/angular/standalone';
-import { addIcons } from 'ionicons';
-import { addOutline, closeOutline, notificationsOutline, shareSocialOutline } from 'ionicons/icons';
 import { MessageService } from '../../services/message.service';
 import { AutoRefresh } from '../../services/auto-refresh';
 import { MessageCardComponent } from '../../components/message-card/message-card.component';
@@ -22,7 +20,7 @@ import { SocialShareService } from '../../services/social-share.service';
   selector: 'app-plate',
   imports: [
     IonHeader, IonToolbar, IonTitle, IonContent,
-    IonBackButton, IonButtons, IonFab, IonFabButton, IonText, IonButton, IonIcon,
+    IonBackButton, IonButtons,
     IonInfiniteScroll, IonInfiniteScrollContent,
     MessageCardComponent, PlateBadgeComponent,
   ],
@@ -51,7 +49,6 @@ export class PlatePage {
   readonly plateHasMore = this.messageService.plateHasMore;
 
   constructor() {
-    addIcons({ notificationsOutline, addOutline, closeOutline, shareSocialOutline });
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       const plateNumber = params.get('plateNumber') ?? '';
       void this.messageService.loadMessages(plateNumber).catch(() => undefined);

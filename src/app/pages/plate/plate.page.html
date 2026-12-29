@@ -1,99 +1,72 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/feed" />
-      <img class="header-icon" src="assets/icon.webp" [attr.alt]="i18n.t('feed.title')" />
     </ion-buttons>
     <ion-title>{{ plateNumber() }}</ion-title>
   </ion-toolbar>
+  <div class="road-stripe"></div>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <div class="plate-header">
-    <app-plate-badge [plateNumber]="plateNumber()" size="large" />
-    <ion-button
-      class="bell-toggle"
-      fill="clear"
-      size="small"
-      [disabled]="isSubscriptionBusy()"
-      (click)="togglePushSubscription()"
-      [attr.aria-label]="isPushSubscribed() ? 'Unsubscribe notifications' : 'Subscribe notifications'"
-    >
-      <span class="bell-icon-wrap">
-        <ion-icon class="bell-icon" name="notifications-outline" />
-        <ion-icon
-          class="status-icon"
-          [class.status-icon--subscribed]="!isPushSubscribed()"
-          [class.status-icon--unsubscribed]="isPushSubscribed()"
-          [name]="isPushSubscribed() ? 'close-outline' : 'add-outline'"
-        />
-      </span>
-    </ion-button>
-    <ion-button
-      class="share-plate-button"
-      fill="clear"
-      size="small"
-      (click)="sharePlate()"
-      [attr.aria-label]="i18n.t('share.sharePlate')"
-    >
-      <ion-icon name="share-social-outline" />
-    </ion-button>
-    @if (!loadError() || plateMessages().length > 0) {
-      <ion-text color="medium">
-        <p>{{ plateMessages().length === 1 ? i18n.t('plate.messagesCount', { count: 1 }) : i18n.t('plate.messagesCountPlural', { count: plateMessages().length }) }}</p>
-      </ion-text>
-    }
-    @if (subscriptionError()) {
-      <ion-text color="danger">
-        <p class="subscription-error">{{ subscriptionError() }}</p>
-      </ion-text>
-    }
-    <button class="profile-link" type="button" (click)="goToProfile()">
-      {{ i18n.t('plate.isYours') }}
-    </button>
-  </div>
-
-  @if (loadError() && plateMessages().length === 0) {
-    <div class="empty-state">
-      <div>
-        <ion-text color="medium">
-          <p>{{ i18n.t('feed.loadError') }}</p>
-        </ion-text>
-        <ion-button fill="outline" (click)="retryLoad()">{{ i18n.t('feed.retry') }}</ion-button>
+  <div class="street-layout plate-layout">
+    <section class="street-layout__compose plate-hero">
+      <app-plate-badge [plateNumber]="plateNumber()" size="large" />
+      <div class="plate-actions">
+        <button type="button" class="pf-btn" (click)="sendToPlate()">
+          {{ i18n.t('plate.write') }}
+        </button>
+        <button
+          type="button"
+          class="pf-btn pf-btn--ghost"
+          [disabled]="isSubscriptionBusy()"
+          (click)="togglePushSubscription()"
+        >
+          {{ isPushSubscribed() ? i18n.t('plate.notifyOff') : i18n.t('plate.notify') }}
+        </button>
       </div>
-    </div>
-  } @else if (loading() && plateMessages().length === 0) {
-    <div class="empty-state">
-      <ion-text color="medium">
-        <p>{{ i18n.t('feed.loading') }}</p>
-      </ion-text>
-    </div>
-  } @else if (plateMessages().length === 0) {
-    <div class="empty-state">
-      <ion-text color="medium">
-        <p>{{ i18n.t('plate.empty') }}</p>
-      </ion-text>
-    </div>
-  } @else {
-    <div class="message-list">
-      @for (msg of plateMessages(); track msg.id) {
-        <app-message-card [message]="msg" [showPlate]="false" (plateTapped)="goToPlate($event)" />
+      <button type="button" class="share-plate" (click)="sharePlate()">
+        {{ i18n.t('share.sharePlate') }}
+      </button>
+      @if (!loadError() || plateMessages().length > 0) {
+        <p class="plate-count">
+          {{ plateMessages().length === 1 ? i18n.t('plate.messagesCount', { count: 1 }) : i18n.t('plate.messagesCountPlural', { count: plateMessages().length }) }}
+        </p>
       }
-    </div>
-    @if (plateHasMore()) {
-      <ion-infinite-scroll (ionInfinite)="onInfinite($event)">
-        <ion-infinite-scroll-content />
-      </ion-infinite-scroll>
-    }
-  }
+      @if (subscriptionError()) {
+        <p class="subscription-error">{{ subscriptionError() }}</p>
+      }
+      <button class="profile-link" type="button" (click)="goToProfile()">
+        {{ i18n.t('plate.isYours') }}
+      </button>
+    </section>
 
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button
-      (click)="sendToPlate()"
-      color="primary"
-      [attr.aria-label]="i18n.t('tabs.send')"
-    >
-      <img class="fab-icon" src="assets/icon.webp" alt="" />
-    </ion-fab-button>
-  </ion-fab>
+    <section class="street-notes">
+      @if (loadError() && plateMessages().length === 0) {
+        <div class="empty-state">
+          <p>{{ i18n.t('feed.loadError') }}</p>
+          <button type="button" class="pf-btn" (click)="retryLoad()">{{ i18n.t('feed.retry') }}</button>
+        </div>
+      } @else if (loading() && plateMessages().length === 0) {
+        <div class="empty-state">
+          <p>{{ i18n.t('feed.loading') }}</p>
+        </div>
+      } @else if (plateMessages().length === 0) {
+        <div class="empty-state">
+          <p>{{ i18n.t('plate.empty') }}</p>
+        </div>
+      } @else {
+        <div class="note-list">
+          @for (msg of plateMessages(); track msg.id) {
+            <app-message-card [message]="msg" [showPlate]="false" (plateTapped)="goToPlate($event)" />
+          }
+        </div>
+        @if (plateHasMore()) {
+          <ion-infinite-scroll (ionInfinite)="onInfinite($event)">
+            <ion-infinite-scroll-content />
+          </ion-infinite-scroll>
+        }
+      }
+    </section>
+  </div>
 </ion-content>

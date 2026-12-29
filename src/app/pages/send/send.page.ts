@@ -6,20 +6,20 @@ import { addIcons } from 'ionicons';
 import { checkmarkCircleOutline } from 'ionicons/icons';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
-  IonButton, IonTextarea, IonInput, IonSpinner,
-  IonNote, IonButtons,
+  IonSpinner, IonButtons, IonBackButton,
   ToastController,
 } from '@ionic/angular/standalone';
 import { MessageService } from '../../services/message.service';
 import { PlateValidationService } from '../../services/plate-validation.service';
 import { I18nService } from '../../i18n/i18n.service';
 
+type ReasonId = 'lights' | 'blocking' | 'tire' | 'window' | 'thanks' | 'alarm';
+
 @Component({
   selector: 'app-send',
   imports: [
     FormsModule, IonHeader, IonToolbar, IonTitle, IonContent,
-    IonButton, IonTextarea, IonInput, IonSpinner,
-    IonNote, IonButtons,
+    IonSpinner, IonButtons, IonBackButton,
   ],
   templateUrl: 'send.page.html',
   styleUrls: ['send.page.scss'],
@@ -37,27 +37,44 @@ export class SendPage {
   plateNumber = signal('');
   senderName = signal('');
   messageText = signal('');
+  selectedReason = signal<ReasonId | null>(null);
   sending = signal(false);
   plateTouched = signal(false);
-  recommendedMessages = signal<string[]>([]);
-  recommendationsLoading = signal(true);
+
+  reasons = computed(() => [
+    { id: 'lights' as const, label: this.i18n.t('send.reason.lights'), text: this.i18n.t('send.recommendedExample1') },
+    { id: 'blocking' as const, label: this.i18n.t('send.reason.blocking'), text: this.i18n.t('send.recommendedExample2') },
+    { id: 'window' as const, label: this.i18n.t('send.reason.window'), text: this.i18n.t('send.recommendedExample4') },
+    { id: 'tire' as const, label: this.i18n.t('send.reason.tire'), text: this.i18n.t('send.recommendedExample3') },
+    { id: 'alarm' as const, label: this.i18n.t('send.reason.alarm'), text: this.i18n.t('send.recommendedExample6') },
+    { id: 'thanks' as const, label: this.i18n.t('send.reason.thanks'), text: this.i18n.t('send.recommendedExample5') },
+  ]);
 
   plateValidation = computed(() => this.plateService.validate(this.plateNumber()));
+  composedText = computed(() => {
+    const reason = this.reasons().find((item) => item.id === this.selectedReason())?.text ?? '';
+    const detail = this.messageText().trim();
+    if (reason && detail) {
+      return `${reason} ${detail}`.slice(0, this.messageTextMaxLength);
+    }
+    return (reason || detail).slice(0, this.messageTextMaxLength);
+  });
+  composedLength = computed(() => this.composedText().length);
+  detailMaxLength = computed(() => {
+    const reason = this.reasons().find((item) => item.id === this.selectedReason())?.text ?? '';
+    return Math.max(0, this.messageTextMaxLength - (reason ? reason.length + 1 : 0));
+  });
   canSend = computed(() => {
     const plateOk = this.plateValidation().valid;
-    const messageLength = this.messageText().trim().length;
-    const messageOk =
-      messageLength >= 1 && messageLength <= this.messageTextMaxLength;
-    return plateOk && messageOk;
+    const messageLength = this.composedText().length;
+    return plateOk && messageLength >= 1 && messageLength <= this.messageTextMaxLength;
   });
-  messageCharsCount = computed(() => this.messageText().length);
   showPlateError = computed(() =>
     this.plateTouched() && this.plateNumber().trim().length > 0 && !this.plateValidation().valid
   );
 
   constructor() {
     addIcons({ checkmarkCircleOutline });
-    this.loadRecommendedMessages();
   }
 
   ionViewWillEnter() {
@@ -65,11 +82,6 @@ export class SendPage {
     if (plate) {
       this.onPlateInput(plate);
     }
-    void this.loadRecommendedMessages();
-  }
-
-  onCountryChange(event: CustomEvent) {
-    this.plateService.selectCountry(event.detail.value);
   }
 
   onPlateInput(value: string | number | null | undefined) {
@@ -88,26 +100,15 @@ export class SendPage {
     this.senderName.set('');
   }
 
-  applyRecommendation(message: string) {
-    this.setMessageText(message);
+  selectReason(id: ReasonId) {
+    this.selectedReason.set(this.selectedReason() === id ? null : id);
+    if (this.messageText().length > this.detailMaxLength()) {
+      this.messageText.set(this.messageText().slice(0, this.detailMaxLength()));
+    }
   }
 
   onMessageTextChange(value: string | null | undefined) {
-    this.setMessageText(value ?? '');
-  }
-
-  private setMessageText(value: string) {
-    this.messageText.set(value.slice(0, this.messageTextMaxLength));
-  }
-
-  private async loadRecommendedMessages() {
-    this.recommendationsLoading.set(true);
-    try {
-      const recommendations = await this.messageService.getRecommendedMessages(4);
-      this.recommendedMessages.set(recommendations);
-    } finally {
-      this.recommendationsLoading.set(false);
-    }
+    this.messageText.set((value ?? '').slice(0, this.detailMaxLength()));
   }
 
   async send() {
@@ -117,7 +118,7 @@ export class SendPage {
     try {
       await this.messageService.sendMessage({
         plateNumber: this.plateNumber(),
-        text: this.messageText(),
+        text: this.composedText(),
         senderName: this.senderName().trim() || undefined,
       });
 
@@ -133,9 +134,10 @@ export class SendPage {
       this.plateNumber.set('');
       this.senderName.set('');
       this.messageText.set('');
+      this.selectedReason.set(null);
       this.plateTouched.set(false);
-    } catch (error) {
-      const rateLimited = error instanceof HttpErrorResponse && error.status === 429;
+    } catch (e) {
+      const rateLimited = e instanceof HttpErrorResponse && e.status === 429;
       const toast = await this.toastController.create({
         message: rateLimited
           ? this.i18n.t('send.rateLimited')

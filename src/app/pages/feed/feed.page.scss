@@ -1,121 +1,105 @@
 .feed-logo-toolbar {
-  --min-height: 64px;
+  --min-height: 58px;
 }
 
-.feed-logo-center {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.header-logo {
-  display: block;
-  width: 132px;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto;
-}
-
-.goal-row {
+.feed-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 16px 4px;
+  padding: 0 12px;
+}
+
+.brand {
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+}
+
+.feed-top__actions {
+  display: flex;
+  align-items: center;
 }
 
 .lang-select {
-  min-width: 72px;
-  --placeholder-color: var(--ion-color-step-700);
-  --highlight-color-focused: transparent;
-  font-weight: 700;
-  flex-shrink: 0;
-  flex-basis: 20%;
-  max-width: 20%;
-  margin-left: auto;
-  justify-self: end;
-  text-align: right;
+  min-width: 64px;
   min-height: 44px;
+  --placeholder-color: #f4f1e8;
+  color: #f4f1e8;
 }
 
 .share-app-button {
   margin: 0;
   min-width: 44px;
   min-height: 44px;
-  --padding-start: 8px;
-  --padding-end: 8px;
+  --color: #f4f1e8;
 }
 
-.goal-description {
-  display: block;
-  flex-basis: 80%;
-  max-width: 80%;
+.street-compose {
+  background: var(--pf-asphalt);
+  color: #f4f1e8;
+  padding: 18px 16px 22px;
 }
 
-.goal-description p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: #595959;
+.street-compose h1 {
+  margin: 0 0 14px;
+  font-size: 2rem;
+  line-height: 0.95;
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-description p {
-    color: #c8c8c8;
-  }
+.street-compose .pf-btn {
+  margin-top: 12px;
 }
 
-.fab-icon {
-  width: 118%;
-  height: 118%;
-  object-fit: cover;
-  pointer-events: none;
+.view-plate {
+  margin-top: 8px;
 }
 
-ion-fab-button {
-  --background: transparent;
-  --background-activated: transparent;
-  --background-focused: transparent;
-  --background-hover: transparent;
-  box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.55),
-    0 2px 8px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
+.street-help {
+  margin: 12px 0 0;
+  color: #c9c7bf;
+  font-size: 0.86rem;
 }
 
-.feed-list {
-  padding: 0 8px 80px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+.street-notes__title {
+  margin: 18px 16px 8px;
+  font-size: 1.5rem;
 }
 
-.feed-list app-message-card {
-  display: block;
-  min-width: 0;
-}
-
-@media (min-width: 768px) {
-  .feed-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1200px) {
-  .feed-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
 .empty-state {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 200px;
+  min-height: 180px;
   text-align: center;
-  padding: 32px;
+  padding: 32px 16px;
+  gap: 12px;
 }
 
 .empty-state p {
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.empty-state .pf-btn {
+  width: auto;
+  padding-inline: 18px;
+}
+
+@media (min-width: 900px) {
+  .street-compose h1 {
+    font-size: 2.4rem;
+  }
+
+  .street-notes__title {
+    margin: 18px 18px 0;
+  }
 }

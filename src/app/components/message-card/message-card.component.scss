@@ -1,26 +1,30 @@
-ion-card {
-  margin: 8px 0;
-  border-radius: 12px;
+:host {
+  display: block;
+  min-width: 0;
 }
 
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
+.note {
+  position: relative;
+  background: var(--pf-paper);
+  color: var(--pf-ink);
+  padding: 22px 12px 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+  border-left: 5px solid var(--note-accent, var(--pf-ink));
 }
 
-.card-header--time-only {
-  justify-content: flex-end;
+.note--plain {
+  padding-top: 12px;
 }
 
-.header-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
+.note[data-tone='ok'] { --note-accent: var(--pf-ok); }
+.note[data-tone='alert'] { --note-accent: var(--pf-alert); }
+.note[data-tone='warn'] { --note-accent: #8a5a00; }
+.note[data-tone='ink'] { --note-accent: var(--pf-ink); }
 
 .plate-tap {
+  position: absolute;
+  top: -13px;
+  left: 8px;
   cursor: pointer;
   border: 0;
   padding: 0;
@@ -28,51 +32,43 @@ ion-card {
   min-height: 44px;
 }
 
-.time {
-  font-size: 0.75rem;
-  color: #595959;
+.note-kicker {
+  display: block;
+  font-weight: 800;
+  color: var(--note-accent, var(--pf-ink));
+  font-size: 0.82rem;
+  margin-bottom: 4px;
 }
 
 .message-text {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   line-height: 1.4;
-  margin: 0 0 8px 0;
-  color: var(--ion-text-color);
+  margin: 0;
 }
 
-.card-footer {
+.note-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  color: var(--pf-soft);
+  font-size: 0.78rem;
+  margin-top: 8px;
 }
 
-.geo-origin {
-  font-size: 0.75rem;
-  color: #595959;
+.header-actions {
+  display: inline-flex;
+  gap: 4px;
 }
 
-.sender {
-  font-size: 0.8rem;
-  font-style: italic;
-  color: #595959;
-}
-
-.share-message-button,
-.report-message-button {
-  margin: 0;
-  margin-left: 4px;
-  min-width: 44px;
+.text-action {
+  border: 0;
+  background: transparent;
+  color: var(--pf-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
   min-height: 44px;
-  --padding-start: 8px;
-  --padding-end: 8px;
-  --color: var(--ion-text-color);
-}
-
-@media (prefers-color-scheme: dark) {
-  .time,
-  .geo-origin,
-  .sender {
-    color: #c8c8c8;
-  }
+  padding: 0 6px;
+  cursor: pointer;
+  font: inherit;
 }

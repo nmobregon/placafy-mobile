@@ -1,2 +1,40 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+:root {
+  --pf-asphalt: #1c1e20;
+  --pf-asphalt-2: #2a2d30;
+  --pf-concrete: #e5e1d6;
+  --pf-paper: #fffdf5;
+  --pf-signal: #ffc700;
+  --pf-ink: #1c1e20;
+  --pf-soft: #5b5a54;
+  --pf-ok: #1c6b45;
+  --pf-alert: #b5311a;
+  --pf-line: #cfcabe;
+
+  --ion-font-family: 'Overpass', sans-serif;
+  --ion-background-color: var(--pf-concrete);
+  --ion-background-color-rgb: 229, 225, 214;
+  --ion-text-color: var(--pf-ink);
+  --ion-text-color-rgb: 28, 30, 32;
+  --ion-toolbar-background: var(--pf-asphalt);
+  --ion-toolbar-color: #f4f1e8;
+  --ion-tab-bar-background: var(--pf-asphalt);
+  --ion-tab-bar-color: #c9c7bf;
+  --ion-tab-bar-color-selected: var(--pf-ink);
+  --ion-item-background: var(--pf-paper);
+  --ion-card-background: var(--pf-paper);
+  --ion-border-color: var(--pf-line);
+
+  --ion-color-primary: #ffc700;
+  --ion-color-primary-rgb: 255, 199, 0;
+  --ion-color-primary-contrast: #1c1e20;
+  --ion-color-primary-contrast-rgb: 28, 30, 32;
+  --ion-color-primary-shade: #e0af00;
+  --ion-color-primary-tint: #ffcd1a;
+
+  --ion-color-medium: #5b5a54;
+  --ion-color-medium-rgb: 91, 90, 84;
+  --ion-color-medium-contrast: #fffdf5;
+  --ion-color-medium-contrast-rgb: 255, 253, 245;
+  --ion-color-medium-shade: #504f4a;
+  --ion-color-medium-tint: #6b6a65;
+}

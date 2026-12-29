@@ -1,65 +1,37 @@
-<ion-card>
-  <ion-card-content>
-    @if (showPlate()) {
-      <div class="card-header">
-        <button
-          type="button"
-          class="plate-tap"
-          (click)="onPlateTap($event)"
-          [attr.aria-label]="message().plateNumber"
-        >
-          <app-plate-badge [plateNumber]="message().plateNumber" />
-        </button>
-        <div class="header-actions">
-          <ion-note class="time">{{ relativeTime() }}</ion-note>
-          <ion-button
-            fill="clear"
-            size="small"
-            class="report-message-button"
-            (click)="reportMessage($event)"
-            [attr.aria-label]="i18n.t('report.title')"
-          >
-            <ion-icon name="flag-outline" />
-          </ion-button>
-          <ion-button
-            fill="clear"
-            size="small"
-            class="share-message-button"
-            (click)="shareMessage($event)"
-            [attr.aria-label]="i18n.t('share.shareMessage')"
-          >
-            <ion-icon name="share-social-outline" />
-          </ion-button>
-        </div>
-      </div>
-    } @else {
-      <div class="card-header card-header--time-only">
-        <div class="header-actions">
-          <ion-note class="time">{{ relativeTime() }}</ion-note>
-          <ion-button
-            fill="clear"
-            size="small"
-            class="report-message-button"
-            (click)="reportMessage($event)"
-            [attr.aria-label]="i18n.t('report.title')"
-          >
-            <ion-icon name="flag-outline" />
-          </ion-button>
-          <ion-button
-            fill="clear"
-            size="small"
-            class="share-message-button"
-            (click)="shareMessage($event)"
-            [attr.aria-label]="i18n.t('share.shareMessage')"
-          >
-            <ion-icon name="share-social-outline" />
-          </ion-button>
-        </div>
-      </div>
-    }
-    <p class="message-text">{{ message().text }}</p>
-    <div class="card-footer">
-      <ion-note class="sender">{{ message().senderName }}</ion-note>
+<article class="note" [class.note--plain]="!showPlate()" [attr.data-tone]="parsed().tone">
+  @if (showPlate()) {
+    <button
+      type="button"
+      class="plate-tap"
+      (click)="onPlateTap($event)"
+      [attr.aria-label]="message().plateNumber"
+    >
+      <app-plate-badge [plateNumber]="message().plateNumber" />
+    </button>
+  }
+  @if (parsed().kicker) {
+    <span class="note-kicker">{{ parsed().kicker }}</span>
+  }
+  @if (parsed().body) {
+    <p class="message-text">{{ parsed().body }}</p>
+  }
+  <div class="note-meta">
+    <span>{{ relativeTime() }} · {{ message().senderName }}</span>
+    <div class="header-actions">
+      <button
+        type="button"
+        class="text-action"
+        (click)="reportMessage($event)"
+      >
+        {{ i18n.t('report.short') }}
+      </button>
+      <button
+        type="button"
+        class="text-action"
+        (click)="shareMessage($event)"
+      >
+        {{ i18n.t('share.short') }}
+      </button>
     </div>
-  </ion-card-content>
-</ion-card>
+  </div>
+</article>
