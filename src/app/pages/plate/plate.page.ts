@@ -16,6 +16,9 @@ import { I18nService } from '../../i18n/i18n.service';
 import { PushSubscriptionService } from '../../services/push-subscription.service';
 import { SocialShareService } from '../../services/social-share.service';
 
+const normalizeRoutePlate = (value: string): string =>
+  value.replace(/[^a-z0-9]/gi, '').toUpperCase();
+
 @Component({
   selector: 'app-plate',
   imports: [
@@ -41,7 +44,9 @@ export class PlatePage {
   subscriptionError = signal('');
 
   plateNumber = toSignal(
-    this.route.paramMap.pipe(map(params => params.get('plateNumber') ?? '')),
+    this.route.paramMap.pipe(
+      map(params => normalizeRoutePlate(params.get('plateNumber') ?? '')),
+    ),
     { initialValue: '' }
   );
 
@@ -50,7 +55,16 @@ export class PlatePage {
 
   constructor() {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      const plateNumber = params.get('plateNumber') ?? '';
+      const rawPlate = params.get('plateNumber') ?? '';
+      const plateNumber = normalizeRoutePlate(rawPlate);
+      if (plateNumber.length < 2 || plateNumber.length > 14) {
+        void this.router.navigate(['/tabs/feed']);
+        return;
+      }
+      if (plateNumber !== rawPlate) {
+        void this.router.navigate(['/plate', plateNumber], { replaceUrl: true });
+        return;
+      }
       void this.messageService.loadMessages(plateNumber).catch(() => undefined);
       this.isPushSubscribed.set(
         this.pushSubscriptionService.isSubscribedLocally(plateNumber),

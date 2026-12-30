@@ -28,7 +28,7 @@
       <button type="button" class="share-plate" (click)="sharePlate()">
         {{ i18n.t('share.sharePlate') }}
       </button>
-      @if (!loadError() || plateMessages().length > 0) {
+      @if (!loading() && (!loadError() || plateMessages().length > 0)) {
         <p class="plate-count">
           {{ plateMessages().length === 1 ? i18n.t('plate.messagesCount', { count: 1 }) : i18n.t('plate.messagesCountPlural', { count: plateMessages().length }) }}
         </p>

@@ -132,11 +132,13 @@ ion-tab-button.tab-selected {
 
 .plate-field {
   display: block;
+  box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
   font-family: 'Big Shoulders Display', sans-serif;
   font-weight: 900;
-  font-size: 2.4rem;
-  letter-spacing: 5px;
+  font-size: clamp(1.35rem, 7.2vw, 2.4rem);
+  letter-spacing: clamp(0.5px, 0.9vw, 5px);
   text-align: center;
   text-transform: uppercase;
   color: #17181a;
@@ -147,7 +149,7 @@ ion-tab-button.tab-selected {
     inset 0 0 0 2px #17181a,
     inset 0 0 0 4px #f4f4ee,
     0 2px 3px rgba(0, 0, 0, 0.3);
-  padding: 12px 10px 8px;
+  padding: 12px 8px 8px;
   outline: none;
 }
 
@@ -192,6 +194,14 @@ ion-tab-button.tab-selected {
   display: grid;
   gap: 22px;
   padding: 8px 14px 96px;
+}
+
+ion-app:has(.consent-banner) ion-content {
+  --padding-bottom: 168px;
+}
+
+ion-app:has(.consent-banner) .note-list {
+  padding-bottom: 188px;
 }
 
 @media (min-width: 900px) {
