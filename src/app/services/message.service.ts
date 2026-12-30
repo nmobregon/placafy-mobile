@@ -29,11 +29,15 @@ export class MessageService {
   private _plateMessages = signal<Message[]>([]);
   private readonly pendingLoads = new Map<string, Promise<void>>();
   private readonly _loadError = signal(false);
+  private readonly _plateLoadError = signal(false);
   private readonly _loading = signal(false);
+  private readonly _plateLoading = signal(false);
   private readonly _loadingMore = signal(false);
+  private readonly _plateLoadingMore = signal(false);
   private readonly _hasMore = signal(false);
   private readonly _plateHasMore = signal(false);
   private loaded = false;
+  private plateLoaded = false;
   private feedPage = 1;
   private platePage = 1;
   private currentQuery = '';
@@ -44,8 +48,11 @@ export class MessageService {
   );
   readonly plateMessages = this._plateMessages.asReadonly();
   readonly loadError = this._loadError.asReadonly();
+  readonly plateLoadError = this._plateLoadError.asReadonly();
   readonly loading = this._loading.asReadonly();
+  readonly plateLoading = this._plateLoading.asReadonly();
   readonly loadingMore = this._loadingMore.asReadonly();
+  readonly plateLoadingMore = this._plateLoadingMore.asReadonly();
   readonly hasMore = this._hasMore.asReadonly();
   readonly plateHasMore = this._plateHasMore.asReadonly();
 
@@ -143,7 +150,7 @@ export class MessageService {
   private loadFeed(query: string, reset: boolean): Promise<void> {
     const nextPage = reset ? 1 : this.feedPage + 1;
     const endpoint = this.buildFeedEndpoint(nextPage, query);
-    return this.runLoad(endpoint, reset, async () => {
+    return this.runLoad('feed', endpoint, reset, async () => {
       const response = await this.fetchPage(endpoint);
       const items = response.items.map(mapApiMessage);
       this.currentQuery = query;
@@ -157,7 +164,11 @@ export class MessageService {
   private loadPlateMessages(plateNumber: string, reset: boolean): Promise<void> {
     const nextPage = reset ? 1 : this.platePage + 1;
     const endpoint = `${this.baseUrl}/messages/plate/${encodeURIComponent(plateNumber)}?page=${nextPage}&limit=${PAGE_SIZE}`;
-    return this.runLoad(endpoint, reset, async () => {
+    if (reset && this.currentPlate !== plateNumber) {
+      this._plateMessages.set([]);
+      this.plateLoaded = false;
+    }
+    return this.runLoad('plate', endpoint, reset, async () => {
       const response = await this.fetchPage(endpoint);
       const items = response.items.map(mapApiMessage);
       this.currentPlate = plateNumber;
@@ -166,10 +177,12 @@ export class MessageService {
         reset ? items : mergeMessages(this._plateMessages(), items),
       );
       this._plateHasMore.set(this._plateMessages().length < response.total);
+      this.plateLoaded = true;
     });
   }
 
   private runLoad(
+    surface: 'feed' | 'plate',
     endpoint: string,
     reset: boolean,
     loader: () => Promise<void>,
@@ -178,7 +191,7 @@ export class MessageService {
     if (pending) {
       return pending;
     }
-    const load = this.executeLoad(reset, loader).finally(() =>
+    const load = this.executeLoad(surface, reset, loader).finally(() =>
       this.pendingLoads.delete(endpoint),
     );
     this.pendingLoads.set(endpoint, load);
@@ -186,24 +199,31 @@ export class MessageService {
   }
 
   private async executeLoad(
+    surface: 'feed' | 'plate',
     reset: boolean,
     loader: () => Promise<void>,
   ): Promise<void> {
-    if (reset && !this.loaded) {
-      this._loading.set(true);
+    const loading = surface === 'feed' ? this._loading : this._plateLoading;
+    const loadingMore =
+      surface === 'feed' ? this._loadingMore : this._plateLoadingMore;
+    const loadError = surface === 'feed' ? this._loadError : this._plateLoadError;
+    const alreadyLoaded = surface === 'feed' ? this.loaded : this.plateLoaded;
+
+    if (reset && !alreadyLoaded) {
+      loading.set(true);
     }
     if (!reset) {
-      this._loadingMore.set(true);
+      loadingMore.set(true);
     }
     try {
       await loader();
-      this._loadError.set(false);
+      loadError.set(false);
     } catch (error) {
-      this._loadError.set(true);
+      loadError.set(true);
       throw error;
     } finally {
-      this._loading.set(false);
-      this._loadingMore.set(false);
+      loading.set(false);
+      loadingMore.set(false);
     }
   }
 

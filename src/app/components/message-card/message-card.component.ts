@@ -25,6 +25,7 @@ export class MessageCardComponent {
   private toastController = inject(ToastController);
   message = input.required<Message>();
   showPlate = input<boolean>(true);
+  highlighted = input(false);
   plateTapped = output<string>();
 
   relativeTime = computed(() => timeAgo(this.message().createdAt));

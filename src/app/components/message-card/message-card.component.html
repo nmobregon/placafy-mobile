@@ -1,4 +1,10 @@
-<article class="note" [class.note--plain]="!showPlate()" [attr.data-tone]="parsed().tone">
+<article
+  class="note"
+  [class.note--plain]="!showPlate()"
+  [class.note--shared]="highlighted()"
+  [attr.id]="'message-' + message().id"
+  [attr.data-tone]="parsed().tone"
+>
   @if (showPlate()) {
     <button
       type="button"

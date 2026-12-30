@@ -16,6 +16,11 @@
   padding-top: 12px;
 }
 
+.note--shared {
+  outline: 3px solid var(--pf-signal);
+  outline-offset: 2px;
+}
+
 .note[data-tone='ok'] { --note-accent: var(--pf-ok); }
 .note[data-tone='alert'] { --note-accent: var(--pf-alert); }
 .note[data-tone='warn'] { --note-accent: #8a5a00; }

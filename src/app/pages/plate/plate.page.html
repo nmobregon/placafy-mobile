@@ -58,7 +58,12 @@
       } @else {
         <div class="note-list">
           @for (msg of plateMessages(); track msg.id) {
-            <app-message-card [message]="msg" [showPlate]="false" (plateTapped)="goToPlate($event)" />
+            <app-message-card
+              [message]="msg"
+              [showPlate]="false"
+              [highlighted]="msg.id === highlightedMessageId()"
+              (plateTapped)="goToPlate($event)"
+            />
           }
         </div>
         @if (plateHasMore()) {

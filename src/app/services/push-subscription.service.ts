@@ -7,6 +7,9 @@ import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 import { environment } from '../../environments/environment';
 import { getFirebaseApp } from './firebase-init';
 
+const normalizePlateState = (plateNumber: string): string =>
+  plateNumber.replace(/[^a-z0-9]/gi, '').toUpperCase();
+
 @Injectable({ providedIn: 'root' })
 export class PushSubscriptionService {
   private readonly http = inject(HttpClient);
@@ -20,7 +23,7 @@ export class PushSubscriptionService {
 
   async subscribeToPlate(plateNumber: string): Promise<void> {
     const token = await this.getOrCreateDeviceToken();
-    const normalizedPlate = plateNumber.trim().toUpperCase();
+    const normalizedPlate = normalizePlateState(plateNumber);
 
     await firstValueFrom(
       this.http.post(
@@ -30,17 +33,17 @@ export class PushSubscriptionService {
       ),
     );
 
-    localStorage.setItem(this.getPlateStateKey(normalizedPlate), '1');
+    this.rememberPlateSubscription(normalizedPlate);
   }
 
   async unsubscribeFromPlate(plateNumber: string): Promise<void> {
     const token = localStorage.getItem(this.tokenStorageKey)?.trim();
+    const normalizedPlate = normalizePlateState(plateNumber);
     if (!token) {
-      localStorage.removeItem(this.getPlateStateKey(plateNumber));
+      this.forgetPlateSubscription(plateNumber);
       return;
     }
 
-    const normalizedPlate = plateNumber.trim().toUpperCase();
     await firstValueFrom(
       this.http.delete(`${this.baseUrl}/push-subscriptions`, {
         headers: this.headers,
@@ -48,12 +51,23 @@ export class PushSubscriptionService {
       }),
     );
 
-    localStorage.removeItem(this.getPlateStateKey(normalizedPlate));
+    this.forgetPlateSubscription(plateNumber);
   }
 
   isSubscribedLocally(plateNumber: string): boolean {
-    const normalizedPlate = plateNumber.trim().toUpperCase();
-    return localStorage.getItem(this.getPlateStateKey(normalizedPlate)) === '1';
+    const normalizedPlate = normalizePlateState(plateNumber);
+    if (localStorage.getItem(this.getPlateStateKey(normalizedPlate)) === '1') {
+      return true;
+    }
+
+    const legacyKey = this.findLegacyPlateStateKey(normalizedPlate);
+    if (legacyKey && localStorage.getItem(legacyKey) === '1') {
+      this.rememberPlateSubscription(normalizedPlate);
+      localStorage.removeItem(legacyKey);
+      return true;
+    }
+
+    return false;
   }
 
   /**
@@ -92,7 +106,37 @@ export class PushSubscriptionService {
   }
 
   private getPlateStateKey(plateNumber: string): string {
-    return `${this.plateStatePrefix}${plateNumber.trim().toUpperCase()}`;
+    return `${this.plateStatePrefix}${plateNumber}`;
+  }
+
+  private rememberPlateSubscription(normalizedPlate: string): void {
+    localStorage.setItem(this.getPlateStateKey(normalizedPlate), '1');
+  }
+
+  private forgetPlateSubscription(plateNumber: string): void {
+    const normalizedPlate = normalizePlateState(plateNumber);
+    localStorage.removeItem(this.getPlateStateKey(normalizedPlate));
+    const legacyKey = this.findLegacyPlateStateKey(normalizedPlate);
+    if (legacyKey) {
+      localStorage.removeItem(legacyKey);
+    }
+  }
+
+  private findLegacyPlateStateKey(normalizedPlate: string): string | null {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (!key?.startsWith(this.plateStatePrefix)) {
+        continue;
+      }
+      const storedPlate = key.slice(this.plateStatePrefix.length);
+      if (
+        storedPlate !== normalizedPlate &&
+        normalizePlateState(storedPlate) === normalizedPlate
+      ) {
+        return key;
+      }
+    }
+    return null;
   }
 
   private async getOrCreateDeviceToken(): Promise<string> {

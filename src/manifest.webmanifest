@@ -1,8 +1,8 @@
 {
   "name": "Placafy",
   "short_name": "Placafy",
-  "theme_color": "#3880ff",
-  "background_color": "#ffffff",
+  "theme_color": "#1c1e20",
+  "background_color": "#1c1e20",
   "display": "standalone",
   "scope": "/",
   "start_url": "/",
